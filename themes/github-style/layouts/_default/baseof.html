@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode }}">
+<html lang="{{ .Site.Language.Locale }}">
 {{ partial "head.html" . }}
 
 <body>
   {{ partial "header" . }}
   {{ block "content" . }}{{ end }}
   {{ partial "footer.html" . }}
+  {{ partial "script.html" . }}
 </body>
-
-{{ partial "script.html" . }}
 
 </html>

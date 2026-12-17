@@ -1,5 +1,5 @@
 <meta name="description"
-  content="{{ if .IsHome }}{{ .Site.Params.tagline }}{{ else }}{{ .Summary | plainify }}{{ end }}" />
+  content="{{ if .IsHome }}{{ .Site.Params.description }}{{ else }}{{ .Summary | plainify }}{{ end }}" />
 <meta name="keywords"
   content='{{ with .Params.Keywords }}{{ delimit . ", " }}{{ else }}{{ $.Site.Params.Keywords }}{{ end }}' />
 <meta name="robots" content="noodp" />
@@ -41,6 +41,6 @@
 {{ end }}
 
 <!-- Google Analytics -->
-{{ if eq (getenv "HUGO_ENV") "production"}}
+{{ if hugo.IsProduction}}
 {{ template "_internal/google_analytics.html" . }}
 {{ end }}

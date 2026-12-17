@@ -1,7 +1,18 @@
-<div class="application-main">
-  <main>
-    {{ partial "user-profile.html" . }}
-
-    {{ partial "overview.html" .}}
-  </main>
-</div>
+<main class="site-width profile-layout{{ if .IsHome }} overview-layout{{ end }}">
+  {{ partial "user-profile.html" . }}
+  <div class="main-column">
+    {{ if .IsHome }}
+      {{ partial "overview.html" . }}
+    {{ else }}
+      {{ partial "posts.html" . }}
+    {{ end }}
+  </div>
+  {{ if .IsHome }}
+    <aside class="page-index" aria-label="On this page">
+      <h2>On this page</h2>
+      {{ with .Site.GetPage "/readme" }}{{ .TableOfContents }}{{ end }}
+      <a href="#latest">{{ if where .Site.Pages "Params.pin" true }}Pinned{{ else }}Latest posts{{ end }}</a>
+      <a href="#contributions">Post activity</a>
+    </aside>
+  {{ end }}
+</main>

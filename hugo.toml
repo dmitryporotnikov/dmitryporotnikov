@@ -1,8 +1,12 @@
-baseURL = "https://porotnikov.com"
-languageCode = "en-us"
+baseURL = "https://porotnikov.com/"
+locale = "en-us"
 title = "porotnikov.com"
 theme = "github-style"
 publishDir = "public"
+
+# Let the theme match code samples to the reader's light or dark mode.
+[markup.highlight]
+  noClasses = false
 
 [params]
   author = "Dmitry Porotnikov"
@@ -14,9 +18,8 @@ publishDir = "public"
   keywords = "blog"
   rss = false
   lastmod = true
-  favicon = "/images/github.png"
+  favicon = "/images/terminal.svg"
   avatar = "/images/avatar.jpeg"
-  headerIcon = "/images/GitHub-Mark-Light-32px.png"
   location = "Poland"
   enableGitalk = false
 

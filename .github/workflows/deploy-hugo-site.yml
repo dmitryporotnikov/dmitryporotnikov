@@ -1,4 +1,3 @@
-# Sample workflow for building and deploying a Hugo site to GitHub Pages
 name: Deploy Hugo site to Pages
 
 on:
@@ -32,37 +31,35 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      HUGO_VERSION: 0.126.0
+      HUGO_VERSION: 0.172.3
+      HUGO_SHA256: b05a8b1bb32e36b4e87e83b9f3ea26ccb1376c52385b9e9b919ddcf4832ad57f
     steps:
-      - name: Install Hugo CLI
-        run: |
-          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
-          && sudo dpkg -i ${{ runner.temp }}/hugo.deb          
-      - name: Install Dart Sass
-        run: sudo snap install dart-sass
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: recursive
           fetch-depth: 0
+          persist-credentials: false
       - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v4
-      - name: Install Node.js dependencies
-        run: "[[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true"
+        uses: actions/configure-pages@v6
+      - name: Install Hugo
+        timeout-minutes: 3
+        working-directory: ${{ runner.temp }}
+        run: |
+          archive="hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          curl -fsSL --retry 3 -o "$archive" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/$archive"
+          echo "$HUGO_SHA256  $archive" | sha256sum --check
+          mkdir -p bin
+          tar -xzf "$archive" -C bin hugo
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - name: Build with Hugo
         env:
-          # For maximum backward compatibility with Hugo modules
           HUGO_ENVIRONMENT: production
-          HUGO_ENV: production
           TZ: America/Los_Angeles
-        run: |
-          hugo \
-            --gc \
-            --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"          
+        # The canonical HTTPS URL is set in hugo.toml.
+        run: hugo --gc --minify
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
       - name: Notify Telegram on Build Failure
@@ -82,7 +79,7 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - name: Notify Telegram on Deploy Success
         if: success()
         run: |
@@ -96,5 +93,3 @@ jobs:
           curl -s --data "text=<b>Website Update Failed at Deploy Sir ❌</b>%0AWorkflow failed during the deploy process. Check logs for details.%0AWebsite URL: porotnikov.com%0AWorkflow Run: ${{ github.run_number }}%0ASubmitted by: ${{ github.actor }}&parse_mode=HTML" \
             --data "chat_id=${{ secrets.TG_CHAT_ID }}" \
             "https://api.telegram.org/bot${{ secrets.TG_BOT_TOKEN }}/sendMessage"
-
-            

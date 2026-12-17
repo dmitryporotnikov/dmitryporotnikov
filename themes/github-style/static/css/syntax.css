@@ -1,4 +1,4 @@
-code .k {
+code :is(.k, .kn, .kc, .kd, .kr, .kt, .ow) {
   color: var(--color-prettylights-syntax-keyword);
 }
 
@@ -6,7 +6,7 @@ code .nf {
   color: var(--color-prettylights-syntax-entity);
 }
 
-code .o {
+code :is(.o, .m, .mi, .mf, .mh) {
   color: var(--color-prettylights-syntax-constant);
 }
 
@@ -14,11 +14,7 @@ code .bp {
   color: var(--color-prettylights-syntax-constant);
 }
 
-code .ow {
-  color: var(--color-prettylights-syntax-constant);
-}
-
-code .s2 {
+code :is(.s, .s1, .s2, .sb, .sc, .sd, .se, .si, .sr, .ss, .sx) {
   color: var(--color-prettylights-syntax-string);
 }
 
@@ -26,26 +22,10 @@ code .nb {
   color: var(--color-prettylights-syntax-entity);
 }
 
-code .kn {
-  color: var(--color-prettylights-syntax-keyword);
-}
-
 code .nc {
   color: var(--color-prettylights-syntax-variable);
 }
 
-code .c1 {
+code :is(.c, .c1, .cm, .cp, .cs) {
   color: var(--color-prettylights-syntax-comment);
-}
-
-code .kr {
-  color: var(--color-prettylights-syntax-keyword);
-}
-
-code .s1 {
-  color: var(--color-prettylights-syntax-string);
-}
-
-code .s {
-  color: var(--color-prettylights-syntax-string);
 }

@@ -56,7 +56,7 @@ While you are signed in, the app may contact your hub in the background, about e
 - The app's data is excluded from Android's cloud backup.
 - Requests to GitHub use HTTPS. Connections to your hub are encrypted when its address uses HTTPS.
 
-The app also supports hubs that use plain HTTP, which is common on home networks. HTTP is not encrypted, so others on the network could read what is sent, including your password. If you enter an address without "https://", the app may try HTTP when HTTPS does not work. Type the full "https://" address to avoid this, and use HTTP only on a network you trust.
+The app also supports hubs that use plain HTTP, which is common on home networks. HTTP is not encrypted, so others on the network could read what is sent, including your password. The app uses HTTP only if you enter an address that starts with "http://". An address without either prefix always uses HTTPS. Use HTTP only on a network you trust.
 
 ## 5. How Long Data Is Kept and How to Delete It
 
