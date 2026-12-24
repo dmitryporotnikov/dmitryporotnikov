@@ -13,7 +13,7 @@
 
 ![about](about.jpg)
 
-Most of what's here is network diagnostics, traffic inspection and small Windows utilities, the sort of thing that gets written when the built-in tools don't show enough.
+Most of what's here is network diagnostics, traffic inspection and small Windows utilities, tools that I can use when the built-in tools don't show enough.
 
 ---
 
