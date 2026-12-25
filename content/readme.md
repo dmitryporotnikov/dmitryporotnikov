@@ -14,10 +14,6 @@ Tier-3 Support Engineer at Check Point Software
 
 You can also find me over SSH. Run `ssh dmitry.porotnikov.com` in your terminal.
 
-## Currently working on
-
-- **[SOSParser](https://github.com/samatild/SOSParser)** - Collaborating with [Samuel Matildes](https://github.com/samatild) on a SOS Report parser.
-
 ## Featured projects
 
 | Project | Description |
