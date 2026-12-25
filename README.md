@@ -17,12 +17,6 @@ Most of what's here is network diagnostics, traffic inspection and small Windows
 
 ---
 
-## Working on
-
-[SOSParser](https://github.com/samatild/SOSParser) with [Samuel Matildes](https://github.com/samatild), a parser for SOS reports.
-
----
-
 ## Projects
 
 | Project | What it is |
